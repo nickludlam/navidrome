@@ -10,6 +10,7 @@ import { LastfmScrobbleToggle } from './LastfmScrobbleToggle'
 import { ListenBrainzScrobbleToggle } from './ListenBrainzScrobbleToggle'
 import config from '../config'
 import { ReplayGainToggle } from './ReplayGainToggle'
+import { PauseOnAudioRouteChangeToggle } from './PauseOnAudioRouteChangeToggle'
 
 const useStyles = makeStyles({
   root: { marginTop: '1em' },
@@ -28,6 +29,7 @@ const Personal = () => {
         <SelectDateFormat />
         <SelectDefaultView />
         {config.enableReplayGain && <ReplayGainToggle />}
+        <PauseOnAudioRouteChangeToggle />
         <NotificationsToggle />
         {config.lastFMEnabled && <LastfmScrobbleToggle />}
         {config.listenBrainzEnabled && <ListenBrainzScrobbleToggle />}

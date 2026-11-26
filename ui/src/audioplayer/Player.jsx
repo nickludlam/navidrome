@@ -34,6 +34,7 @@ import { keyMap } from '../hotkeys'
 import keyHandlers from './keyHandlers'
 import { calculateGain } from '../utils/calculateReplayGain'
 import { detectBrowserProfile, decisionService } from '../transcode'
+import { usePauseOnAudioRouteChange } from './usePauseOnAudioRouteChange'
 
 const Player = () => {
   const theme = useCurrentTheme()
@@ -62,6 +63,12 @@ const Player = () => {
   playerStateRef.current = playerState
 
   currentTrackIdRef.current = currentTrackId
+
+  const pauseOnAudioRouteChange = useSelector(
+    (state) => state.settings.pauseOnAudioRouteChange ?? false,
+  )
+
+  usePauseOnAudioRouteChange(audioInstance, pauseOnAudioRouteChange)
 
   useInterval(
     () => {

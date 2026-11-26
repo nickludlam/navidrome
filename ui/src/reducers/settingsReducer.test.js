@@ -1,7 +1,9 @@
 import { describe, it, expect } from 'vitest'
 import { settingsReducer } from './settingsReducer'
 import {
+  SET_PAUSE_ON_AUDIO_ROUTE_CHANGE,
   SET_SIDEBAR_PLAYLISTS_FAVOURITES,
+  setPauseOnAudioRouteChange,
   setSidebarPlaylistsOnlyFavourites,
 } from '../actions'
 
@@ -32,5 +34,24 @@ describe('settingsReducer', () => {
     expect(off.sidebarPlaylistsOnlyFavourites).toBe(false)
     expect(off.notifications).toEqual(initial.notifications)
     expect(off.toggleableFields).toEqual(initial.toggleableFields)
+  })
+
+  it('defaults pauseOnAudioRouteChange to false', () => {
+    const state = settingsReducer(undefined, { type: 'UNKNOWN' })
+    expect(state.pauseOnAudioRouteChange).toBe(false)
+  })
+
+  it('toggles pauseOnAudioRouteChange and preserves other settings', () => {
+    const initial = settingsReducer(undefined, { type: 'UNKNOWN' })
+    const off = settingsReducer(initial, {
+      type: SET_PAUSE_ON_AUDIO_ROUTE_CHANGE,
+      data: false,
+    })
+    expect(off.pauseOnAudioRouteChange).toBe(false)
+    expect(off.notifications).toEqual(initial.notifications)
+    expect(off.toggleableFields).toEqual(initial.toggleableFields)
+
+    const on = settingsReducer(off, setPauseOnAudioRouteChange(true))
+    expect(on.pauseOnAudioRouteChange).toBe(true)
   })
 })

@@ -3,6 +3,7 @@ export const SET_TOGGLEABLE_FIELDS = 'SET_TOGGLEABLE_FIELDS'
 export const SET_OMITTED_FIELDS = 'SET_OMITTED_FIELDS'
 export const SET_SIDEBAR_PLAYLISTS_FAVOURITES =
   'SET_SIDEBAR_PLAYLISTS_FAVOURITES'
+export const SET_PAUSE_ON_AUDIO_ROUTE_CHANGE = 'SET_PAUSE_ON_AUDIO_ROUTE_CHANGE'
 
 export const setNotificationsState = (enabled) => ({
   type: SET_NOTIFICATIONS_STATE,
@@ -21,5 +22,10 @@ export const setOmittedFields = (obj) => ({
 
 export const setSidebarPlaylistsOnlyFavourites = (enabled) => ({
   type: SET_SIDEBAR_PLAYLISTS_FAVOURITES,
+  data: enabled,
+})
+
+export const setPauseOnAudioRouteChange = (enabled) => ({
+  type: SET_PAUSE_ON_AUDIO_ROUTE_CHANGE,
   data: enabled,
 })
